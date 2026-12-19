@@ -1,0 +1,67 @@
+android-app/
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+├── gradle/
+│   └── libs.versions.toml
+└── app/
+    ├── build.gradle.kts
+    ├── proguard-rules.pro
+    └── src/
+        └── main/
+            ├── AndroidManifest.xml
+            ├── java/com/winshield/multios/
+            │   ├── MainActivity.kt
+            │   ├── WinShieldApp.kt                 # Application class (init DI, channel, worker)
+            │   ├── core/
+            │   │   ├── constants/AppConstants.kt
+            │   │   ├── security/HashUtils.kt       # SHA-256 / MD5 helper
+            │   │   └── result/ScanResult.kt
+            │   ├── data/
+            │   │   ├── local/
+            │   │   │   ├── AppDatabase.kt        # Room DB (scan history, quarantine)
+            │   │   │   ├── ScanLogDao.kt
+            │   │   │   └── QuarantineDao.kt
+            │   │   ├── rules/
+            │   │   │   └── RuleRepository.kt     # Muat hash/aturan lokal dari assets
+            │   │   ├── sync/
+            │   │   │   └── DesktopSyncClient.kt  # Status/sinkronisasi companion Windows
+            │   │   └── repository/
+            │   │       └── SecurityRepository.kt
+            │   ├── scanner/
+            │   │   ├── FileScannerEngine.kt      # Traversal folder, hitung hash, cocokkan aturan
+            │   │   ├── ApkInspector.kt           # Cek metadata/izin APK & file mencurigakan
+            │   │   └── QuarantineManager.kt      # Pindah/isolasi file ke folder privat app
+            │   ├── service/
+            │   │   ├── ScanForegroundService.kt  # Foreground service saat scan besar
+            │   │   └── SyncWorker.kt             # WorkManager untuk cek berkala aman
+            │   ├── di/
+            │   │   └── AppContainer.kt           # Manual DI (atau Hilt jika proyek membesar)
+            │   └── ui/
+            │       ├── navigation/AppNavGraph.kt
+            │       ├── theme/
+            │       │   ├── Color.kt              # Palet cerah WinShield
+            │       │   ├── Theme.kt
+            │       │   └── Type.kt
+            │       ├── screens/
+            │       │   ├── DashboardScreen.kt    # Skor aman, tombol Quick Scan, status Win 8/10/11
+            │       │   ├── ScannerScreen.kt      # Progres scan & daftar temuan
+            │       │   ├── QuarantineScreen.kt   # Kelola/hapus file terkarantina
+            │       │   ├── LogsScreen.kt         # Riwayat pemindaian
+            │       │   └── SettingsScreen.kt     # Jadwal, exclude, akun/sinkron
+            │       └── viewmodel/
+            │           ├── DashboardViewModel.kt
+            │           ├── ScannerViewModel.kt
+            │           └── QuarantineViewModel.kt
+            └── res/
+                ├── assets/rules/
+                │   └── known_hashes.json         # Aturan/hash awal (dipisah dari kode)
+                ├── mipmap-anydpi-v26/
+                │   ├── ic_launcher.xml
+                │   └── ic_launcher_round.xml
+                ├── drawable/
+                │   └── ic_shield_fg.xml
+                └── values/
+                    ├── strings.xml
+                    ├── themes.xml
+                    └── colors.xml
